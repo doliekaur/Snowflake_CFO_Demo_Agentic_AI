@@ -1,0 +1,16 @@
+definition_version: 2
+entities:
+  r2r_close_app:
+    type: streamlit
+    identifier:
+      name: R2R_CLOSE_APP
+      database: CFO_AGENTIC_DM
+      schema: R2R
+    query_warehouse: COMPUTE_WH
+    runtime_name: SYSTEM$ST_CONTAINER_RUNTIME_PY3_11
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    main_file: streamlit_app.py
+    title: Agentic R2R Close & Reconciliation
+    artifacts:
+      - streamlit_app.py
+      - pyproject.toml

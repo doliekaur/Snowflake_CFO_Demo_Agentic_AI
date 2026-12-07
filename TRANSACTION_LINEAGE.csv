@@ -1,0 +1,4 @@
+transaction_id,source_system,target_system
+T1001,BANK,SUBLEDGER
+T1001,SUBLEDGER,GL
+T1001,GL,TB

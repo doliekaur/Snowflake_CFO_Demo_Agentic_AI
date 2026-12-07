@@ -1,0 +1,4 @@
+break_id,cause,amount
+RB1001,Missing GL Entry,500
+RB1002,Duplicate Posting,1500
+RB1003,Timing Difference,25000

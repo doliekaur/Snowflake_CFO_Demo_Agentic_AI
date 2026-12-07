@@ -1,0 +1,21 @@
+definition_version: 2
+entities:
+  cfo_risk_app:
+    type: streamlit
+    identifier:
+      name: CFO_RISK_APP
+      database: CFO_AGENTIC_DM
+      schema: AGENTS
+    query_warehouse: COMPUTE_WH
+    runtime_name: SYSTEM$ST_CONTAINER_RUNTIME_PY3_11
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    main_file: streamlit_app.py
+    title: Agentic R2R Close & Reconciliation
+    artifacts:
+      - streamlit_app.py
+      - common.py
+      - pyproject.toml
+      - .streamlit/config.toml
+      - app_pages/r2r_close.py
+      - app_pages/r2r_copilot.py
+      - app_pages/r2r_efficiency.py
