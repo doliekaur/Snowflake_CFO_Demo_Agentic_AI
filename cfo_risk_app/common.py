@@ -103,10 +103,11 @@ def run_agent(messages: list[dict], agent: str = ORCHESTRATOR) -> dict:
     return json.loads(raw)
 
 
-def _stream_agent_rest(messages: list[dict], agent: str, result: dict):
+def _stream_agent_rest(messages: list[dict], agent: str, result: dict, on_event=None):
     """Yield answer text deltas from the Cortex Agents REST :run endpoint (SSE).
 
     The final full response (same shape as DATA_AGENT_RUN output) is stored in result["response"].
+    If given, on_event(event_name, data) is called for every parsed SSE event.
     """
     raw = get_conn().raw_connection
     db, schema, name = agent.split(".")
@@ -140,6 +141,8 @@ def _stream_agent_rest(messages: list[dict], agent: str, result: dict):
                 data = json.loads(payload)
             except ValueError:
                 continue  # non-JSON sentinels such as [DONE]
+            if on_event:
+                on_event(current, data)
             if current == "response.text.delta":
                 yield data.get("text", "")
             elif current == "response":
@@ -148,14 +151,14 @@ def _stream_agent_rest(messages: list[dict], agent: str, result: dict):
                 raise RuntimeError(data.get("message", "Agent stream error"))
 
 
-def stream_agent(messages: list[dict], result: dict, agent: str = ORCHESTRATOR):
+def stream_agent(messages: list[dict], result: dict, agent: str = ORCHESTRATOR, on_event=None):
     """Stream an agent answer for st.write_stream; fall back to DATA_AGENT_RUN if streaming is unavailable.
 
     After the generator is exhausted, result["response"] holds the full agent response.
     """
     chunks = []
     try:
-        for chunk in _stream_agent_rest(messages, agent, result):
+        for chunk in _stream_agent_rest(messages, agent, result, on_event):
             chunks.append(chunk)
             yield chunk
     except Exception:
