@@ -1,6 +1,6 @@
 import streamlit as st
 
-from common import page_header, parse_agent_response, run_agent
+from common import page_header, parse_agent_response, stream_agent
 
 page_header(
     "Intelligence · Cortex agents",
@@ -45,16 +45,20 @@ if prompt:
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.status("Routing to specialist agents...") as status:
-            try:
-                history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
-                answer, routes = parse_agent_response(run_agent(history))
+        status = st.status("Routing to specialist agents...")
+        history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
+        result: dict = {}
+        try:
+            streamed = st.write_stream(stream_agent(history, result))
+            answer, routes = parse_agent_response(result["response"])
+            answer = answer or streamed
+            with status:
                 for r in routes:
                     st.write(r)
-                status.update(label="Agents used", state="complete")
-            except Exception as exc:
-                answer, routes = f"The agent call failed: {exc}", []
-                status.update(label="Agent error", state="error")
-        st.markdown(answer or "No answer returned.")
+            status.update(label="Agents used", state="complete")
+        except Exception as exc:
+            answer, routes = f"The agent call failed: {exc}", []
+            st.markdown(answer)
+            status.update(label="Agent error", state="error")
 
     st.session_state.messages.append({"role": "assistant", "content": answer, "routes": routes})

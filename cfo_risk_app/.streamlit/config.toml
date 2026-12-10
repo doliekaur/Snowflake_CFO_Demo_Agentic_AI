@@ -1,31 +1,32 @@
 [theme]
+# Spaulding Ridge brand: deep navy, teal accent, Montserrat
 base = "light"
-primaryColor = "#1F5FD6"
-linkColor = "#1F5FD6"
+primaryColor = "#2CBBAB"
+linkColor = "#0B2265"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F7FB"
-textColor = "#0B1F33"
-borderColor = "#DCE3EC"
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&display=swap"
-headingFontWeights = [600, 600, 600, 600, 600, 600]
-metricValueFontWeight = 600
+secondaryBackgroundColor = "#F3F6F9"
+textColor = "#1C212C"
+borderColor = "#DDE3EA"
+font = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+headingFont = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+metricValueFontWeight = 700
 baseRadius = "0.5rem"
 showWidgetBorder = true
 showSidebarBorder = false
-redColor = "#C8102E"
+redColor = "#C74634"
 orangeColor = "#D97706"
-greenColor = "#0F8A5F"
-blueColor = "#29B5E8"
-chartCategoricalColors = ["#051C2C", "#29B5E8", "#1F5FD6", "#8DA4BF", "#C8102E", "#D97706"]
-dataframeHeaderBackgroundColor = "#EEF3F9"
+greenColor = "#1E9E8F"
+blueColor = "#0B2265"
+chartCategoricalColors = ["#00204A", "#2CBBAB", "#5872ED", "#75B0FC", "#C74634", "#D97706"]
+dataframeHeaderBackgroundColor = "#EEF2F6"
 
 [theme.sidebar]
-backgroundColor = "#051C2C"
-secondaryBackgroundColor = "#0E2B42"
+backgroundColor = "#00204A"
+secondaryBackgroundColor = "#071332"
 textColor = "#E8EEF5"
-borderColor = "#1C3A55"
-primaryColor = "#29B5E8"
-linkColor = "#7FD3F2"
-codeBackgroundColor = "#0E2B42"
+borderColor = "#1B3466"
+primaryColor = "#2CBBAB"
+linkColor = "#7FE0D4"
+codeBackgroundColor = "#071332"
 codeTextColor = "#E8EEF5"

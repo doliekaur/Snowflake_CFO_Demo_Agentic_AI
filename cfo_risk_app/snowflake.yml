@@ -16,6 +16,8 @@ entities:
       - common.py
       - pyproject.toml
       - .streamlit/config.toml
+      - static/spaulding_ridge_logo.svg
+      - static/spaulding_ridge_logo_white.svg
       - app_pages/r2r_close.py
       - app_pages/r2r_copilot.py
       - app_pages/r2r_efficiency.py

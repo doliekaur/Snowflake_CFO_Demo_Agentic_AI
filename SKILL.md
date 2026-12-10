@@ -21,6 +21,29 @@ Input:
 Output:
 - ACCOUNT_RECON_PRIORITY
 
+### Risk Score
+Risk Score (0-100) measures how much attention an account needs during close; higher scores are reconciled first. It is computed in the `ACCOUNT_RECON_PRIORITY` dynamic table (1 hour target lag):
+
+```
+RISK_SCORE = inherent risk points + balance points
+```
+
+- Inherent risk points (max 60), from `ACCOUNT_MASTER.RISK_RATING`: HIGH = 60, MEDIUM = 35, LOW = 15.
+- Balance points (max 40), from `GL_BALANCES.ENDING_BALANCE`: `LEAST(40, ROUND(ending_balance / 1600000 * 40))`. The $1,600,000 scale is a fixed value, so any balance at or above it earns the full 40 points.
+- `RECON_PRIORITY` is `DENSE_RANK()` of the score, highest first.
+
+The rating outweighs size, so a MEDIUM account never outranks a HIGH account. Open breaks and break history are not part of the score.
+
+Scores for period 2025-09:
+
+| Priority | Account | Rating | Ending balance | Rating pts | Balance pts | Risk Score |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Accounts Receivable | HIGH | 1,600,000 | 60 | 40 | 100 |
+| 2 | Cash Main | HIGH | 1,050,000 | 60 | 26 | 86 |
+| 3 | Inventory | HIGH | 845,000 | 60 | 21 | 81 |
+| 4 | Accrued Liability | MEDIUM | 540,000 | 35 | 14 | 49 |
+| 5 | Payroll Cash | MEDIUM | 250,000 | 35 | 6 | 41 |
+
 ## Lineage Agent
 - Trace balances from source systems.
 - Explain transformations.

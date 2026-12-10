@@ -67,7 +67,7 @@ left, right = st.columns([3, 2])
 with left.container(border=True):
     st.markdown("**Hours by agent step**")
     st.bar_chart(hours.set_index("Step"), stack=False, y_label="Hours", x_label="",
-                 color=["#B0BEC5", "#7FD3F2", "#11567F"])
+                 color=["#B0BEC5", "#2CBBAB", "#00204A"])
 with right.container(border=True):
     st.markdown("**Operating model comparison**")
     compare = pd.DataFrame(
